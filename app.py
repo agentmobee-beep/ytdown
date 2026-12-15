@@ -214,6 +214,12 @@ def parse_target(raw_url):
         raise UserError("That link is not supported. Please paste a link "
                         "to a public video page.")
     if "youtube.com" in host or "youtu.be" in host:
+        # Temporarily hidden (2026-12-15): YouTube bot-checks this
+        # server's egress, so most links fail. Re-enable by restoring
+        # the parse_video_id return below once extraction works again.
+        raise UserError("YouTube downloads are temporarily unavailable "
+                        "while we fix a server issue. Facebook, Instagram, "
+                        "TikTok, X, Snapchat and other sites still work.")
         video_id = parse_video_id(url)
         return "yt:" + video_id, canonical_url(video_id)
     key = "url:" + hashlib.sha256(url.encode("utf-8")).hexdigest()[:32]
